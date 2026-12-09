@@ -1,0 +1,14 @@
+# ============================================================
+# 测试环境（占位）
+#
+# 目前单元测试不启动 Spring 上下文，本文件暂未启用数据库。
+# 后续接入 Testcontainers MySQL / H2 时，在这里补 datasource 与 agent import。
+# 启用方式：SPRING_PROFILES_ACTIVE=test
+# ============================================================
+server:
+  port: ${SERVER_PORT:8091}
+
+logging:
+  level:
+    root: info
+  config: classpath:logback-spring.xml

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  测试专用日志配置。
+
+  背景：xfg-wrench-starter-design-framework 把 2023 年的 Spring Boot logging 类
+  （org.springframework.boot.logging.logback.*）打进自己的 jar，类路径上会遮蔽
+  当前 Spring Boot 的同名类；logback 1.5.x 的 Configurator 接口与其不兼容，
+  一旦测试首次初始化 SLF4J 就会 AbstractMethodError。
+
+  这里显式提供 logback-test.xml，让 logback 走「配置文件」而不是
+  ServiceLoader(Configurator) 分支，避免加载被污染的 RootLogLevelConfigurator。
+  仅影响测试，不改变运行时日志行为。
+-->
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="WARN">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

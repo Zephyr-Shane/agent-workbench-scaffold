@@ -1,0 +1,112 @@
+# ============================================================
+# 公共配置（所有环境共用）
+#
+# 环境切换：SPRING_PROFILES_ACTIVE=dev（默认）/ prod
+#   - 本地默认 dev，无需修改任何文件
+#   - 线上由容器环境变量显式设置为 prod
+#
+# 配置分三层：
+#   1) 本文件：公共默认值
+#   2) application-{dev|prod}.yml：只放环境差异
+#   3) 环境变量 / CI Secret：密钥与机器差异（绝不入库）
+#
+# 完整变量清单见 docs/dev-ops/env.example
+# ============================================================
+spring:
+  application:
+    name: agent-workbench-scaffold-app
+  profiles:
+    # 本地不设置时默认 dev；线上通过 docker-compose 注入 prod
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    # 数据库账号密码统一由环境变量注入；本地可写入 IDE Run Configuration 或 .env.local
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  hikari:
+    pool-name: Retail_HikariCP
+    minimum-idle: 15 # 最小空闲连接数量
+    idle-timeout: 180000 # 空闲连接存活最大时间，默认 600000（10 分钟）
+    maximum-pool-size: 25 # 连接池最大连接数，默认是 10
+    auto-commit: true # 此属性控制从池返回的连接的默认自动提交行为，默认值：true
+    max-lifetime: 1800000 # 此属性控制池中连接的最长生命周期，值 0 表示无限生命周期，默认 1800000 即 30 分钟
+    connection-timeout: 30000 # 数据库连接超时时间，默认 30 秒，即 30000
+    connection-test-query: SELECT 1
+  type: com.zaxxer.hikari.HikariDataSource
+  flyway:
+    enabled: true
+    # 旧库已有 platform_* 表，先建立基线再执行 V1 内核表
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+    # 数据库/网络抖动时重试，避免迁移执行到一半被判失败
+    connect-retries: ${FLYWAY_CONNECT_RETRIES:10}
+    connect-retries-interval: 5s
+
+server:
+  port: ${SERVER_PORT:8091}
+
+# 线程池配置
+thread:
+  pool:
+    executor:
+      config:
+        core-pool-size: 20
+        max-pool-size: 50
+        keep-alive-time: 5000
+        block-queue-size: 5000
+        policy: CallerRunsPolicy
+
+# MyBatis 配置（注解 Mapper，PO 驼峰映射）
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 日志
+logging:
+  level:
+    root: info
+  config: classpath:logback-spring.xml
+
+# ADK 短期记忆持久化开关：memory（默认，JVM 内存，重启丢上下文）| mysql（会话+事件落库，重启保留）
+adk:
+  session-service: mysql
+  # 上下文压缩（ADR-007 配套）：token 超过阈值时用 LLM 把较早轮次滚动总结成一条 compaction 事件，
+  # 只保留最近 retention-events 条原文。默认关闭（0）；开启会额外消耗一次摘要调用。
+  compaction:
+    token-threshold: ${ADK_COMPACTION_TOKEN_THRESHOLD:0}
+    retention-events: ${ADK_COMPACTION_RETENTION_EVENTS:20}
+    interval: ${ADK_COMPACTION_INTERVAL:4}
+    overlap: ${ADK_COMPACTION_OVERLAP:1}
+
+# 平台内核公共配置（不含环境差异）
+platform:
+  drawio:
+    agent-id: ${PLATFORM_DRAWIO_AGENT_ID:300000}
+    # fake：不调用真实模型（只验证内核）；adk：真实 DrawIO 对话链路；
+    # demo / demo-slow：本地脚本化语义图（无需 API Key），demo-slow 用于验证断线续传
+    runtime: ${PLATFORM_DRAWIO_RUNTIME:adk}
+  # 单次 run 硬预算（ADR-008）。<=0 表示该维度不限制。
+  run-budget:
+    max-tokens: ${PLATFORM_RUN_BUDGET_MAX_TOKENS:0}
+    max-duration-ms: ${PLATFORM_RUN_BUDGET_MAX_DURATION_MS:300000}
+    max-events: ${PLATFORM_RUN_BUDGET_MAX_EVENTS:5000}
+    max-tool-calls: ${PLATFORM_RUN_BUDGET_MAX_TOOL_CALLS:50}
+  # L1 工作上下文 token 预算（ADR-007）；<=0 表示不限制
+  context:
+    max-tokens: ${PLATFORM_CONTEXT_MAX_TOKENS:8000}
+  # 可观测性（ADR-006）；默认关闭，开启后按 OTLP/HTTP 导出
+  observability:
+    enabled: ${PLATFORM_OTEL_ENABLED:false}
+    otlp-endpoint: ${PLATFORM_OTEL_ENDPOINT:http://127.0.0.1:4318/v1/traces}
+    service-name: ${PLATFORM_OTEL_SERVICE_NAME:ai-agent-platform}
+    export-timeout-ms: ${PLATFORM_OTEL_EXPORT_TIMEOUT_MS:5000}
+
+# 鉴权公共项；secret / cookie-secure / allowed-origins 由各环境覆盖
+ai:
+  security:
+    jwt:
+      ttl-seconds: ${JWT_TTL_SECONDS:7200}
+      cookie-name: ${JWT_COOKIE_NAME:ai_session}
+      # Lax：同站部署默认值；前后端不同主域时设为 None（必须 HTTPS）
+      cookie-same-site: ${JWT_COOKIE_SAME_SITE:Lax}

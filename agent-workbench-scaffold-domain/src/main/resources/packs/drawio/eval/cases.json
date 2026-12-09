@@ -1,0 +1,242 @@
+[
+  {
+    "id": "flow-01",
+    "category": "flowchart",
+    "prompt": "画一个用户登录流程图",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"开始\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"输入账号密码\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"校验是否通过\", \"shape\": \"diamond\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"进入首页\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"提示错误\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"7\", \"label\": \"结束\", \"shape\": \"ellipse\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"4\", \"to\": \"5\", \"label\": \"是\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"4\", \"to\": \"6\", \"label\": \"否\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"5\", \"to\": \"7\"}\n{\"type\": \"edge\", \"id\": \"e6\", \"from\": \"6\", \"to\": \"3\", \"label\": \"重试\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 6,
+    "minEdges": 5,
+    "requiredLabels": [
+      "开始",
+      "结束",
+      "校验是否通过"
+    ]
+  },
+  {
+    "id": "flow-02",
+    "category": "flowchart",
+    "prompt": "画一个电商下单流程",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"浏览商品\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"加入购物车\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"提交订单\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"支付成功\", \"shape\": \"diamond\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"生成订单\"}\n{\"type\": \"node\", \"id\": \"7\", \"label\": \"取消订单\", \"shape\": \"rect\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"4\", \"to\": \"5\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"5\", \"to\": \"6\", \"label\": \"是\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"5\", \"to\": \"7\", \"label\": \"否\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 6,
+    "minEdges": 4,
+    "requiredLabels": [
+      "浏览商品",
+      "支付成功"
+    ]
+  },
+  {
+    "id": "flow-03",
+    "category": "flowchart",
+    "prompt": "画一个请假审批流程",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"员工提交申请\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"主管审批\", \"shape\": \"diamond\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"HR 备案\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"驳回通知\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"结束\", \"shape\": \"ellipse\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\", \"label\": \"通过\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"3\", \"to\": \"5\", \"label\": \"驳回\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"4\", \"to\": \"6\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"5\", \"to\": \"6\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 5,
+    "minEdges": 4,
+    "requiredLabels": [
+      "主管审批",
+      "结束"
+    ]
+  },
+  {
+    "id": "flow-04",
+    "category": "flowchart",
+    "prompt": "画一个退款审批流程",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"用户申请退款\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"客服审核\", \"shape\": \"diamond\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"财务复核\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"原路退款\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"拒绝并说明\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"7\", \"label\": \"结束\", \"shape\": \"ellipse\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\", \"label\": \"通过\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"3\", \"to\": \"6\", \"label\": \"拒绝\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"4\", \"to\": \"5\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"5\", \"to\": \"7\"}\n{\"type\": \"edge\", \"id\": \"e6\", \"from\": \"6\", \"to\": \"7\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 6,
+    "minEdges": 5,
+    "requiredLabels": [
+      "客服审核",
+      "财务复核"
+    ]
+  },
+  {
+    "id": "flow-05",
+    "category": "flowchart",
+    "prompt": "画一个 CI 流水线",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"提交代码\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"编译\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"单测\", \"shape\": \"diamond\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"构建镜像\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"部署\"}\n{\"type\": \"node\", \"id\": \"7\", \"label\": \"告警\", \"shape\": \"rect\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"4\", \"to\": \"5\", \"label\": \"通过\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"4\", \"to\": \"7\", \"label\": \"失败\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"5\", \"to\": \"6\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 6,
+    "minEdges": 4,
+    "requiredLabels": [
+      "编译",
+      "部署"
+    ]
+  },
+  {
+    "id": "flow-06",
+    "category": "flowchart",
+    "prompt": "画一个客服工单处理流程",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"用户提交工单\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"自动分类\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"分配坐席\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"是否解决\", \"shape\": \"diamond\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"关闭工单\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"7\", \"label\": \"升级专家\", \"shape\": \"rect\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"4\", \"to\": \"5\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"5\", \"to\": \"6\", \"label\": \"是\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"5\", \"to\": \"7\", \"label\": \"否\"}\n{\"type\": \"edge\", \"id\": \"e6\", \"from\": \"7\", \"to\": \"5\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 6,
+    "minEdges": 5,
+    "requiredLabels": [
+      "分配坐席",
+      "关闭工单"
+    ]
+  },
+  {
+    "id": "flow-07",
+    "category": "flowchart",
+    "prompt": "画一个新用户注册流程",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"填写信息\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"校验手机号\", \"shape\": \"diamond\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"发送验证码\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"创建账号\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"提示重填\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"7\", \"label\": \"完成\", \"shape\": \"ellipse\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\", \"label\": \"通过\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"3\", \"to\": \"6\", \"label\": \"失败\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"4\", \"to\": \"5\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"5\", \"to\": \"7\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 6,
+    "minEdges": 4,
+    "requiredLabels": [
+      "发送验证码",
+      "完成"
+    ]
+  },
+  {
+    "id": "flow-08",
+    "category": "flowchart",
+    "prompt": "画一个定时对账任务流程",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"定时触发\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"拉取账单\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"比对差异\", \"shape\": \"diamond\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"生成差异报表\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"发送通知\"}\n{\"type\": \"node\", \"id\": \"7\", \"label\": \"结束\", \"shape\": \"ellipse\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"4\", \"to\": \"5\", \"label\": \"有差异\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"4\", \"to\": \"7\", \"label\": \"无差异\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"5\", \"to\": \"6\"}\n{\"type\": \"edge\", \"id\": \"e6\", \"from\": \"6\", \"to\": \"7\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 6,
+    "minEdges": 5,
+    "requiredLabels": [
+      "拉取账单",
+      "发送通知"
+    ]
+  },
+  {
+    "id": "uml-01",
+    "category": "uml",
+    "prompt": "画一个订单领域类图",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"Order\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"OrderItem\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"User\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"Payment\", \"shape\": \"rect\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\", \"label\": \"1..*\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"4\", \"to\": \"2\", \"label\": \"1..*\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"2\", \"to\": \"5\", \"label\": \"1..1\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 4,
+    "minEdges": 3,
+    "requiredLabels": [
+      "Order",
+      "OrderItem",
+      "User"
+    ]
+  },
+  {
+    "id": "uml-02",
+    "category": "uml",
+    "prompt": "画一个图书管理用例图",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"读者\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"管理员\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"借书\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"还书\", \"shape\": \"ellipse\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"维护图书\", \"shape\": \"ellipse\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"4\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"2\", \"to\": \"5\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"3\", \"to\": \"6\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 5,
+    "minEdges": 3,
+    "requiredLabels": [
+      "读者",
+      "管理员"
+    ]
+  },
+  {
+    "id": "uml-03",
+    "category": "uml",
+    "prompt": "画一个购物车对象图",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"cart:Cart\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"item1:Item\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"item2:Item\", \"shape\": \"rect\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"2\", \"to\": \"4\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 3,
+    "minEdges": 2,
+    "requiredLabels": [
+      "cart:Cart"
+    ]
+  },
+  {
+    "id": "seq-01",
+    "category": "sequence",
+    "prompt": "画一个用户登录时序图",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"用户\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"前端\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"认证服务\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"数据库\", \"shape\": \"rect\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\", \"label\": \"输入\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\", \"label\": \"登录请求\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"4\", \"to\": \"5\", \"label\": \"查询\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"5\", \"to\": \"4\", \"label\": \"返回\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"4\", \"to\": \"3\", \"label\": \"token\"}\n{\"type\": \"edge\", \"id\": \"e6\", \"from\": \"3\", \"to\": \"2\", \"label\": \"成功\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 4,
+    "minEdges": 5,
+    "requiredLabels": [
+      "用户",
+      "认证服务"
+    ]
+  },
+  {
+    "id": "seq-02",
+    "category": "sequence",
+    "prompt": "画一个支付回调时序图",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"支付网关\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"订单服务\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"消息队列\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"库存服务\", \"shape\": \"rect\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\", \"label\": \"回调\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\", \"label\": \"发消息\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"4\", \"to\": \"5\", \"label\": \"扣减库存\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"5\", \"to\": \"4\", \"label\": \"确认\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 4,
+    "minEdges": 3,
+    "requiredLabels": [
+      "支付网关",
+      "订单服务"
+    ]
+  },
+  {
+    "id": "seq-03",
+    "category": "sequence",
+    "prompt": "画一个下单时序图",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"客户端\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"订单服务\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"库存服务\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"支付服务\", \"shape\": \"rect\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\", \"label\": \"下单\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\", \"label\": \"锁库存\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"3\", \"to\": \"5\", \"label\": \"发起支付\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"5\", \"to\": \"3\", \"label\": \"结果\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"3\", \"to\": \"2\", \"label\": \"订单号\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 4,
+    "minEdges": 4,
+    "requiredLabels": [
+      "订单服务",
+      "支付服务"
+    ]
+  },
+  {
+    "id": "arch-01",
+    "category": "architecture",
+    "prompt": "画一个微服务架构图",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"网关\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"用户服务\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"订单服务\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"MySQL\", \"shape\": \"cylinder\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"Redis\", \"shape\": \"cylinder\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"2\", \"to\": \"4\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"3\", \"to\": \"5\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"4\", \"to\": \"5\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"4\", \"to\": \"6\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 5,
+    "minEdges": 4,
+    "requiredLabels": [
+      "网关",
+      "MySQL"
+    ]
+  },
+  {
+    "id": "arch-02",
+    "category": "architecture",
+    "prompt": "画一个部署架构图",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"CDN\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"负载均衡\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"应用节点 A\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"应用节点 B\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"数据库\", \"shape\": \"cylinder\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"3\", \"to\": \"5\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"4\", \"to\": \"6\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"5\", \"to\": \"6\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 5,
+    "minEdges": 4,
+    "requiredLabels": [
+      "负载均衡",
+      "数据库"
+    ]
+  },
+  {
+    "id": "arch-03",
+    "category": "architecture",
+    "prompt": "画一个数据平台架构图",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"采集\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"消息队列\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"计算引擎\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"数据仓库\", \"shape\": \"cylinder\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"BI 报表\", \"shape\": \"rect\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"4\", \"to\": \"5\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"5\", \"to\": \"6\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 5,
+    "minEdges": 3,
+    "requiredLabels": [
+      "采集",
+      "数据仓库"
+    ]
+  },
+  {
+    "id": "arch-04",
+    "category": "architecture",
+    "prompt": "画一个零信任安全架构",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"终端\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"身份认证\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"策略引擎\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"资源\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"审计日志\", \"shape\": \"cylinder\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"4\", \"to\": \"5\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"4\", \"to\": \"6\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 5,
+    "minEdges": 3,
+    "requiredLabels": [
+      "身份认证",
+      "策略引擎"
+    ]
+  },
+  {
+    "id": "edge-01",
+    "category": "flowchart",
+    "prompt": "画一个只有一个步骤的图",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"唯一节点\", \"shape\": \"ellipse\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 1,
+    "minEdges": 0,
+    "requiredLabels": [
+      "唯一节点"
+    ]
+  },
+  {
+    "id": "edge-02",
+    "category": "flowchart",
+    "prompt": "画一条 7 步线性流程",
+    "modelOutput": "{\"type\": \"node\", \"id\": \"2\", \"label\": \"步骤 0\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"3\", \"label\": \"步骤 1\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"4\", \"label\": \"步骤 2\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"5\", \"label\": \"步骤 3\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"6\", \"label\": \"步骤 4\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"7\", \"label\": \"步骤 5\", \"shape\": \"rect\"}\n{\"type\": \"node\", \"id\": \"8\", \"label\": \"步骤 6\", \"shape\": \"rect\"}\n{\"type\": \"edge\", \"id\": \"e1\", \"from\": \"2\", \"to\": \"3\"}\n{\"type\": \"edge\", \"id\": \"e2\", \"from\": \"3\", \"to\": \"4\"}\n{\"type\": \"edge\", \"id\": \"e3\", \"from\": \"4\", \"to\": \"5\"}\n{\"type\": \"edge\", \"id\": \"e4\", \"from\": \"5\", \"to\": \"6\"}\n{\"type\": \"edge\", \"id\": \"e5\", \"from\": \"6\", \"to\": \"7\"}\n{\"type\": \"edge\", \"id\": \"e6\", \"from\": \"7\", \"to\": \"8\"}\n{\"type\": \"done\"}\n",
+    "minNodes": 7,
+    "minEdges": 6,
+    "requiredLabels": [
+      "步骤 0",
+      "步骤 6"
+    ]
+  }
+]

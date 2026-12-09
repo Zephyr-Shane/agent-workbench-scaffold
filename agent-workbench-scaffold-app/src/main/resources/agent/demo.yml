@@ -1,0 +1,65 @@
+ai:
+  agent:
+    config:
+      tables:
+        demoAgent:
+          app-name: demoAgent
+          agent:
+            agent-id: 100000
+            agent-name: 智能体名称
+            agent-desc: 智能体用途描述
+          module:
+            ai-api:
+              base-url: https://apis.itedus.cn
+              api-key: ${DEMO_AI_API_KEY}
+              completions-path: v1/chat/completions
+              embeddings-path: v1/embeddings
+            chat-model:
+              model: gpt-4.1
+              tool-mcp-list:
+                # 可以配置 sse mcp 服务
+                - sse:
+                    name: baidu-search
+                    base-uri: http://appbuilder.baidu.com/v2/ai_search/mcp/
+                    sse-endpoint: sse?api_key=${BAIDU_MCP_API_KEY}
+                    request-timeout: 500000
+                # 也可以按需本地自己实现 mcp 服务 cn.szenith.ai.domain.agent.service.armory.matter.mcp.server
+                - local:
+                    name: myToolCallbackProvider
+              # 可以配置 skills 技能书，放到 resource 提供
+              tool-skills-list:
+                - type: resource
+                  path: agent/skills/shared
+            agents:
+              - name: agentDemo01
+                description: 智能体描述
+                instruction: |
+                  智能体描述指令
+                output-key: ev_technology_result
+              - name: agentDemo02
+                description: 智能体描述
+                instruction: |
+                  智能体描述指令。可以引入上一个智能体内容，{ev_technology_result}
+                output-key: ev_technology_result
+            agent-workflows:
+              - type: loop
+                name: 工作流智能体，循环
+                description: 这个
+                max-iterations: 最大循环步骤
+                sub-agents:
+                  - 可以配置 agents 下的智能体
+                  - 可以配置 agents 下的智能体
+              - type: parallel
+                name: 工作流智能体，并行
+                description: 并行执行一些内容
+                sub-agents:
+                  - 可以配置 agents 下的智能体
+                  - 可以配置 agents 下的智能体
+              - type: sequential
+                name: 工作流智能体，串行
+                description: 串行执行一些内容
+                sub-agents:
+                  - 可以配置 agents 下的智能体，也可以配置，agent-workflows下的 loop 或者 parallel 智能体的名称。
+                  - 可以配置 agents 下的智能体
+            runner:
+              agent-name: 指定运行的智能体入口，可以是 agents 下的单个智能体名称，也可以是 agent-workflows 配置的工作流智能体名称

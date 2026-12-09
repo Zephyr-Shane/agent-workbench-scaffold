@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (compile + architecture)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Install (skip tests)
+        run: mvn -B -q -DskipTests install
+
+      - name: Security unit tests (domain)
+        run: mvn -B -pl agent-workbench-scaffold-domain test
+
+      - name: Security unit tests (trigger)
+        run: mvn -B -pl agent-workbench-scaffold-trigger test
+
+      - name: Architecture rules
+        run: mvn -B -pl agent-workbench-scaffold-architecture-test test
+
+      - name: DrawIO eval (20 cases)
+        run: ./scripts/eval-drawio.sh
+
+  frontend:
+    name: Frontend (typecheck + lint)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent-workbench-scaffold-front
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: agent-workbench-scaffold-front/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: XSS guard (no dangerouslySetInnerHTML)
+        run: |
+          if grep -R "dangerouslySetInnerHTML" -n src/app; then
+            echo "dangerouslySetInnerHTML is forbidden; render text nodes instead."
+            exit 1
+          fi
+
+      - name: Lint
+        run: npm run lint
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

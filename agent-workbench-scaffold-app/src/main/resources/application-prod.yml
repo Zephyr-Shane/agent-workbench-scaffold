@@ -1,0 +1,35 @@
+# ============================================================
+# 生产环境差异（只放 prod 与 dev 不同的部分）
+#
+# 启用方式：SPRING_PROFILES_ACTIVE=prod（docker-compose 中注入）
+# 必填环境变量（缺失会启动失败，避免带着 dev 默认值上线）：
+#   DB_URL / DB_PASSWORD / JWT_SECRET / FRONTEND_ORIGIN
+#   DRAWIO_AI_BASE_URL / DRAWIO_AI_API_KEY / BAIDU_MCP_API_KEY
+# 完整清单见 docs/dev-ops/env.example
+# ============================================================
+spring:
+  config:
+    import:
+      # 生产加载 DrawIO 场景包；PPT 暂不启用（首页卡片已隐藏）
+      - classpath:agent/agent-draw-io.yml
+  datasource:
+    # 生产数据库地址由部署环境注入，便于同一镜像在测试/生产间复用
+    url: ${DB_URL}
+
+ai:
+  security:
+    jwt:
+      # 无默认值：未注入 JWT_SECRET 时 JwtService 会直接启动失败
+      secret: ${JWT_SECRET}
+      # 生产默认 true；临时用 HTTP + IP 访问时可设 JWT_COOKIE_SECURE=false
+      cookie-secure: ${JWT_COOKIE_SECURE:true}
+      # 允许的前端 Origin；多个用英文逗号分隔，例如：
+      # FRONTEND_ORIGIN=http://121.196.234.229:3000,https://your-domain.com
+      allowed-origins: ${FRONTEND_ORIGIN}
+    # 生产保持默认严格模式：只允许 https + 公网地址
+    custom-model:
+      allow-http: false
+
+platform:
+  blob:
+    dir: ${PLATFORM_BLOB_DIR:/data/ai-agent/blobs}

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "r01",
+    "prompt": "帮我画一个用户登录流程图",
+    "routerOutput": "{\"functionCall\":{\"name\":\"transfer_to_agent\",\"args\":{\"agent_name\":\"sequential_draw_process\"}}}",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r02",
+    "prompt": "画一张微服务架构图",
+    "routerOutput": "{\"functionCall\":{\"name\":\"transfer_to_agent\",\"args\":{\"agent_name\":\"sequential_draw_process\"}}}",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r03",
+    "prompt": "画一个订单审批流程",
+    "routerOutput": "好的，我来画一个订单审批流程图。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r04",
+    "prompt": "设计一个电商系统的微服务架构",
+    "routerOutput": "我帮你画一个微服务架构图。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r05",
+    "prompt": "画一个订单状态机",
+    "routerOutput": "下面画一个订单状态流转图。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r06",
+    "prompt": "生成一张支付时序图",
+    "routerOutput": "开始绘制支付时序图。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r07",
+    "prompt": "帮我生成用户注册的时序图",
+    "routerOutput": "我为你生成一张用户注册时序图。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r08",
+    "prompt": "画一个数据库 ER 图",
+    "routerOutput": "已为你生成数据库 ER 图。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r09",
+    "prompt": "画一个部署架构图",
+    "routerOutput": "正在绘制部署架构图。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r10",
+    "prompt": "再来一张泳道图",
+    "routerOutput": "接下来画一个泳道图。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r11",
+    "prompt": "画一个类图",
+    "routerOutput": "我为你绘制类图。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r12",
+    "prompt": "生成一张用例图",
+    "routerOutput": "图表已生成，请查看。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r13",
+    "prompt": "画一个权限模型图",
+    "routerOutput": "马上绘制权限模型图。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "r14",
+    "prompt": "帮我画个系统上下文图",
+    "routerOutput": "为你画一个系统上下文图。",
+    "expectedRoute": "draw"
+  },
+  {
+    "id": "q01",
+    "prompt": "Spring Cloud 和 Dubbo 有什么区别？",
+    "routerOutput": "Spring Cloud 和 Dubbo 的主要区别在于通信协议与生态。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q02",
+    "prompt": "什么是微服务架构？",
+    "routerOutput": "微服务架构是把系统拆成多个可独立部署、独立演进的服务。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q03",
+    "prompt": "流程图里菱形代表什么？",
+    "routerOutput": "流程图用菱形表示判断，用矩形表示处理步骤。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q04",
+    "prompt": "时序图适合表达什么？",
+    "routerOutput": "时序图适合表达对象之间按时间顺序发生的消息交互。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q05",
+    "prompt": "能导出 PDF 吗？",
+    "routerOutput": "目前不支持直接导出 PDF，但可以先导出 SVG 再转换。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q06",
+    "prompt": "单体还是微服务，怎么选？",
+    "routerOutput": "建议先做单体，等业务边界清晰后再按领域拆分服务。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q07",
+    "prompt": "Redis 是什么？",
+    "routerOutput": "{\"type\":\"chat\",\"content\":\"Redis 是一个内存数据库，常用作缓存。\"}",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q08",
+    "prompt": "节点太多怎么办？",
+    "routerOutput": "如果节点太多，建议先按业务域分组，再拆成多张子图。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q09",
+    "prompt": "类图一般包含什么？",
+    "routerOutput": "类图通常包含类名、属性和方法三部分。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q10",
+    "prompt": "这张图表示什么？",
+    "routerOutput": "这张图表示订单从创建到完成的状态流转。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q11",
+    "prompt": "你能读取我的本地文件吗？",
+    "routerOutput": "抱歉，我无法直接访问你本地的文件。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q12",
+    "prompt": "微服务之间怎么通信？",
+    "routerOutput": "微服务之间通常通过 HTTP 或消息队列通信。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q13",
+    "prompt": "什么是 DDD 的聚合？",
+    "routerOutput": "聚合是一组具有一致生命周期的实体与值对象的集合。",
+    "expectedRoute": "answer"
+  },
+  {
+    "id": "q14",
+    "prompt": "画个图",
+    "routerOutput": "请补充一下：你想画什么类型的图，包含哪些节点或流程？",
+    "expectedRoute": "answer"
+  }
+]

@@ -1,0 +1,38 @@
+# ============================================================
+# 前端单服务部署（可单独使用，也可被 docs/dev-ops/docker-compose-app.yml 替代）
+#
+# 运行时配置说明：
+#   NEXT_PUBLIC_* 在构建时会被内联，但镜像内的 entrypoint.sh 会在启动时
+#   根据下面的环境变量生成 /env-config.js，因此换域名/换 draw.io 地址
+#   不需要重新构建镜像。
+#
+# 变量清单见 docs/dev-ops/env.example
+# ============================================================
+services:
+  agent-workbench-scaffold-frontend:
+    container_name: agent-workbench-scaffold-frontend
+    image: ${REGISTRY:-crpi-aryws89tr60k6fmc.cn-hangzhou.personal.cr.aliyuncs.com}/${NAMESPACE:-shenzhien}/agent-workbench-scaffold-frontend:${IMAGE_TAG:-2.0}
+    restart: always
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    environment:
+      - NODE_ENV=production
+      # 后端 API 基地址（浏览器直连）
+      - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8091/api/v1}
+      # 只读预览脚本（内网/大陆网络建议指向自托管 viewer）
+      # 自托管示例：http://<服务器IP>:8092/js/viewer-static.min.js
+      - NEXT_PUBLIC_DRAWIO_VIEWER_URL=${NEXT_PUBLIC_DRAWIO_VIEWER_URL:-https://viewer.diagrams.net/js/viewer-static.min.js}
+      # 手动微调编辑器 iframe（内网/大陆网络建议指向自托管 draw.io）
+      # 自托管示例：http://<服务器IP>:8092
+      # 注意：必须带协议；只写 IP:端口 会因 new URL() 解析失败导致弹窗空白
+      - NEXT_PUBLIC_DRAWIO_EMBED_URL=${NEXT_PUBLIC_DRAWIO_EMBED_URL:-https://embed.diagrams.net}
+      # 新内核链路灰度开关：true / false
+      - NEXT_PUBLIC_KERNEL_DRAWIO=${NEXT_PUBLIC_KERNEL_DRAWIO:-false}
+
+# ------------------------------------------------------------
+# 自托管 draw.io 不在此文件内：本文件只负责前端单服务。
+# 需要手动微调/预览不依赖 diagrams.net 时，使用独立编排：
+#   docs/dev-ops/docker-compose-drawio.yml（默认 8092 -> 8080）
+# 应用完整编排（后端 + 前端）见：
+#   docs/dev-ops/docker-compose-app.yml
+# ------------------------------------------------------------

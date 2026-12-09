@@ -1,0 +1,56 @@
+# ============================================================
+# 自托管 draw.io（独立编排，与应用解耦）
+#
+# 为什么单独一个文件：
+#   - draw.io 是纯静态资源（编辑器 + 只读查看器脚本），几乎不随业务发版；
+#   - 与应用 compose 分开后，业务升级/回滚不会顺带重启它；
+#   - 应用 compose 可以只保留后端 + 前端，职责更清晰。
+#
+# 启动：
+#   docker compose -f docker-compose-drawio.yml up -d
+#
+# 查看 / 停止 / 升级：
+#   docker compose -f docker-compose-drawio.yml ps
+#   docker compose -f docker-compose-drawio.yml logs -f --tail=100
+#   docker compose -f docker-compose-drawio.yml down
+#   # 升级：改 .env 里的 DRAWIO_IMAGE，再
+#   docker compose -f docker-compose-drawio.yml pull
+#   docker compose -f docker-compose-drawio.yml up -d
+#
+# 镜像：团队私有仓库固定版本，不依赖 Docker Hub
+#   crpi-...aliyuncs.com/shenzhien/jgraph-drawio:32.8.2
+#   该 tag 是多架构索引（linux/amd64 + linux/arm64），
+#   服务器与本地 Apple Silicon 都能直接拉取。
+#
+# 变量（写在 .env 或环境变量）：
+#   DRAWIO_IMAGE  镜像地址（固定版本，别用 latest）
+#   DRAWIO_PORT   宿主机端口，浏览器需能访问，默认 8092
+#
+# 应用侧对应配置（在应用 .env 里）：
+#   NEXT_PUBLIC_DRAWIO_EMBED_URL=http://<服务器IP>:8092
+#   NEXT_PUBLIC_DRAWIO_VIEWER_URL=http://<服务器IP>:8092/js/viewer-static.min.js
+#
+# 注意：
+#   - 页面是 HTTPS 时，draw.io 也必须走 HTTPS，否则 iframe 被
+#     mixed content 拦截；反代示例见 docs/dev-ops/nginx/drawio.conf
+#   - draw.io 容器无状态，不存图表数据，不需要挂数据卷；
+#     图表 XML 由后端保存。
+# ============================================================
+name: agent-workbench-drawio
+
+services:
+  drawio:
+    image: ${DRAWIO_IMAGE:-crpi-aryws89tr60k6fmc.cn-hangzhou.personal.cr.aliyuncs.com/shenzhien/jgraph-drawio:32.8.2}
+    container_name: agent-workbench-scaffold-drawio
+    restart: always
+    ports:
+      - "${DRAWIO_PORT:-8092}:8080"
+    environment:
+      - TZ=PRC
+    volumes:
+      # 开启 Tomcat gzip：首次加载从约 23MB 降到约 7MB。
+      # 文件来源与说明见 docs/dev-ops/drawio/ 下两个文件顶部注释。
+      # 只读挂载；默认根路径 + 外部 HTTPS，容器不会改写它们。
+      - ./drawio/server.xml:/usr/local/tomcat/conf/server.xml:ro
+      # 关闭 sendfile（默认 48KB 以上文件会绕过 gzip）
+      - ./drawio/web.xml:/usr/local/tomcat/conf/web.xml:ro

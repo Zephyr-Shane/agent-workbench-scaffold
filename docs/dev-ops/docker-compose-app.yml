@@ -1,0 +1,116 @@
+# ============================================================
+# 生产部署（单机 Docker Compose）
+#
+# 设计目标：镜像在本地构建并 push 到远程仓库，服务器只负责运行。
+# 浏览器/服务器差异全部通过环境变量注入，仓库里不需要改任何文件。
+#
+# 部署步骤：
+#   1. 在服务器创建 .env（参考 docs/dev-ops/env.example），填入密钥/域名；
+#   2. 登录镜像仓库：docker login <registry>
+#   3. docker compose -f docker-compose-app.yml pull
+#      docker compose -f docker-compose-app.yml up -d
+#
+# 回滚：把 .env 里的 IMAGE_TAG 改成上一个版本，再 up -d。
+# 构建与推送步骤见 docs/dev-ops/deploy.md。
+# ============================================================
+services:
+  agent-workbench-scaffold-backend:
+    image: ${REGISTRY:-crpi-aryws89tr60k6fmc.cn-hangzhou.personal.cr.aliyuncs.com}/${NAMESPACE:-shenzhien}/agent-workbench-scaffold-backend:${IMAGE_TAG:-1.0}
+    container_name: agent-workbench-scaffold-backend
+    restart: on-failure
+    ports:
+      - "${SERVER_PORT:-8091}:8091"
+    environment:
+      - TZ=PRC
+      # 环境切换：生产默认 prod（application-prod.yml 生效），可用环境变量覆盖
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE:-prod}
+      - SERVER_PORT=8091
+
+      # ---------- 数据库（必填） ----------
+      - DB_URL=${DB_URL:?请在 .env 中设置 DB_URL}
+      - DB_USERNAME=${DB_USERNAME:-root}
+      - DB_PASSWORD=${DB_PASSWORD:?请在 .env 中设置 DB_PASSWORD}
+
+      # ---------- 鉴权（必填） ----------
+      # JWT_SECRET 长度必须 >= 32 字节；未设置会启动失败
+      - JWT_SECRET=${JWT_SECRET:?请在 .env 中设置 JWT_SECRET（>=32 字节）}
+      # 前端域名，用于 CORS 白名单与 Secure Cookie；多个 Origin 用英文逗号分隔
+      - FRONTEND_ORIGIN=${FRONTEND_ORIGIN:?请在 .env 中设置 FRONTEND_ORIGIN}
+      # 生产 HTTPS 用 true；临时 HTTP + IP 访问设为 false
+      - JWT_COOKIE_SECURE=${JWT_COOKIE_SECURE:-true}
+      # 兼容旧镜像：旧版本 application-prod.yml 里 cookie-secure 是硬编码 true，
+      # 下面两行环境变量可以覆盖它（两种命名都写上，避免不同版本的绑定差异）
+      - AI_SECURITY_JWT_COOKIESECURE=${JWT_COOKIE_SECURE:-true}
+      - AI_SECURITY_JWT_COOKIE_SECURE=${JWT_COOKIE_SECURE:-true}
+      # 同站部署用 Lax；前后端不同主域用 None（必须 HTTPS）
+      - JWT_COOKIE_SAME_SITE=${JWT_COOKIE_SAME_SITE:-Lax}
+      - AI_SECURITY_JWT_COOKIESAMESITE=${JWT_COOKIE_SAME_SITE:-Lax}
+      - AI_SECURITY_JWT_COOKIE_SAME_SITE=${JWT_COOKIE_SAME_SITE:-Lax}
+
+      # ---------- 模型 / MCP（agent yml 中的占位符） ----------
+      - DRAWIO_AI_BASE_URL=${DRAWIO_AI_BASE_URL:?请在 .env 中设置 DRAWIO_AI_BASE_URL}
+      - DRAWIO_AI_API_KEY=${DRAWIO_AI_API_KEY:?请在 .env 中设置 DRAWIO_AI_API_KEY}
+      - DRAWIO_AI_MODEL=${DRAWIO_AI_MODEL:-gpt-4.1}
+      - BAIDU_MCP_API_KEY=${BAIDU_MCP_API_KEY:?请在 .env 中设置 BAIDU_MCP_API_KEY}
+      - BAIDU_MCP_BASE_URI=${BAIDU_MCP_BASE_URI:-http://appbuilder.baidu.com/v2/ai_search/mcp/}
+
+      # ---------- 平台内核 ----------
+      # 容器内路径与下方 volume 保持一致
+      - PLATFORM_BLOB_DIR=/data/ai-agent/blobs
+      - PLATFORM_DRAWIO_RUNTIME=${PLATFORM_DRAWIO_RUNTIME:-adk}
+      # 可选：run 预算 / 上下文 / OTel，默认值见 application.yml
+      - PLATFORM_RUN_BUDGET_MAX_TOKENS=${PLATFORM_RUN_BUDGET_MAX_TOKENS:-0}
+      - PLATFORM_RUN_BUDGET_MAX_DURATION_MS=${PLATFORM_RUN_BUDGET_MAX_DURATION_MS:-300000}
+      - PLATFORM_RUN_BUDGET_MAX_EVENTS=${PLATFORM_RUN_BUDGET_MAX_EVENTS:-5000}
+      - PLATFORM_CONTEXT_MAX_TOKENS=${PLATFORM_CONTEXT_MAX_TOKENS:-8000}
+    volumes:
+      # 产物 blob（必须持久化，否则重启后历史图表内容丢失）
+      - ./data/blobs:/data/ai-agent/blobs
+      # 日志（logback 写到容器内 ./data/log，即 /data/log）
+      - ./log:/data/log
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - my-network
+
+  agent-workbench-scaffold-frontend:
+    image: ${REGISTRY:-crpi-aryws89tr60k6fmc.cn-hangzhou.personal.cr.aliyuncs.com}/${NAMESPACE:-shenzhien}/agent-workbench-scaffold-frontend:${IMAGE_TAG:-1.0}
+    container_name: agent-workbench-scaffold-frontend
+    restart: always
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    environment:
+      - NODE_ENV=production
+      # ---------- 运行时前端配置（entrypoint.sh 写入 /env-config.js） ----------
+      # 浏览器访问后端的地址；线上必须是公网可访问的域名/IP
+      - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL:?请在 .env 中设置 NEXT_PUBLIC_API_BASE_URL}
+      # 只读预览脚本；内网/无外网时指向自托管 viewer
+      # 自托管示例：http://<服务器IP>:8092/js/viewer-static.min.js
+      - NEXT_PUBLIC_DRAWIO_VIEWER_URL=${NEXT_PUBLIC_DRAWIO_VIEWER_URL:-https://viewer.diagrams.net/js/viewer-static.min.js}
+      # 手动微调编辑器；内网/无外网时指向自托管 draw.io
+      # 自托管示例：http://<服务器IP>:8092
+      - NEXT_PUBLIC_DRAWIO_EMBED_URL=${NEXT_PUBLIC_DRAWIO_EMBED_URL:-https://embed.diagrams.net}
+      # 新内核链路灰度开关
+      - NEXT_PUBLIC_KERNEL_DRAWIO=${NEXT_PUBLIC_KERNEL_DRAWIO:-false}
+    networks:
+      - my-network
+
+  # ----------------------------------------------------------
+  # 自托管 draw.io 不在这里
+  #
+  # draw.io 是纯静态服务，几乎不随业务发版，单独编排：
+  #   docker compose -f docker-compose-drawio.yml up -d
+  #
+  # 这样应用升级/回滚不会顺带重启 draw.io。
+  # 应用侧只需在 .env 里指向它：
+  #   NEXT_PUBLIC_DRAWIO_EMBED_URL=http://<服务器IP>:8092
+  #   NEXT_PUBLIC_DRAWIO_VIEWER_URL=http://<服务器IP>:8092/js/viewer-static.min.js
+  # 详见 docs/dev-ops/docker-compose-drawio.yml
+  # ----------------------------------------------------------
+
+networks:
+  my-network:
+    external: true
