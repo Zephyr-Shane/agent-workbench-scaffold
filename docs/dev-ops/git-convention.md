@@ -92,3 +92,18 @@ npm run lint
 - 数据库变更必须配套回滚脚本或向后兼容设计。
 - 功能开关优先于直接删除代码。
 - 旧链路在新链路验证通过后再下线。
+
+## 7. 提交前密钥扫描（pre-commit）
+
+仓库内置 hook：`scripts/hooks/pre-commit`，提交前扫描暂存区，命中密钥直接阻止提交。
+
+启用（本仓库已配置；新克隆需执行一次）：
+
+```bash
+git config core.hooksPath scripts/hooks
+```
+
+- 已安装 `gitleaks` 时优先使用 `gitleaks`
+- 未安装时使用内置正则兜底
+- 推荐安装：`brew install gitleaks`
+- 确认为误报时可 `git commit --no-verify` 跳过（慎用）

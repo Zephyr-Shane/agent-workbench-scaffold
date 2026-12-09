@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# 提交前密钥扫描（pre-commit）
+#
+# 优先级：
+#   1) 已安装 gitleaks：调用 gitleaks 扫描暂存区
+#   2) 未安装/版本不识别：使用内置正则兜底，命中则阻止提交
+#
+# 启用方式（仓库已配置；新克隆需执行一次）：
+#   git config core.hooksPath scripts/hooks
+#
+# 推荐安装 gitleaks：
+#   brew install gitleaks
+
+set -euo pipefail
+
+staged=()
+while IFS= read -r -d '' f; do
+  staged+=("$f")
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+if [ ${#staged[@]} -eq 0 ]; then
+  exit 0
+fi
+
+run_gitleaks() {
+  if gitleaks git --help 2>&1 | grep -q -- '--pre-commit'; then
+    gitleaks git --pre-commit --staged --redact --no-banner
+  elif gitleaks protect --help >/dev/null 2>&1; then
+    gitleaks protect --staged --redact --no-banner
+  else
+    return 2
+  fi
+}
+
+if command -v gitleaks >/dev/null 2>&1; then
+  rc=0
+  run_gitleaks || rc=$?
+  if [ "$rc" -eq 0 ]; then
+    exit 0
+  fi
+  if [ "$rc" -eq 1 ]; then
+    echo "" >&2
+    echo "✗ gitleaks 检测到疑似密钥，提交已阻止。" >&2
+    echo "  手动查看：gitleaks git --pre-commit --staged --redact -v" >&2
+    exit 1
+  fi
+  echo "⚠ gitleaks 执行异常（code=$rc），改用内置规则扫描" >&2
+fi
+
+echo "⚠ 未安装 gitleaks，使用内置规则扫描暂存文件（建议 brew install gitleaks）" >&2
+
+# 拆分拼接，避免 hook 文件自身命中规则
+baidu_prefix='bce-v3/ALT''AK'
+pattern="(sk-[A-Za-z0-9_-]{20,}|${baidu_prefix}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|-----BEGIN [A-Z ]*PRIVATE KEY-----|JWT_SECRET=[A-Fa-f0-9]{32,})"
+
+failed=0
+for f in "${staged[@]}"; do
+  [ -f "$f" ] || continue
+  case "$f" in scripts/hooks/*) continue;; esac
+  hits=$(git show ":$f" 2>/dev/null | grep -InE "$pattern" | cut -d: -f1 | tr '\n' ' ' || true)
+  if [ -n "$hits" ]; then
+    echo "✗ 疑似密钥：${f}（行：${hits% }）" >&2
+    failed=1
+  fi
+done
+
+if [ "$failed" -ne 0 ]; then
+  echo "" >&2
+  echo "提交已阻止。请改用占位符/环境变量，真实值放到被 .gitignore 忽略的本地文件。" >&2
+  exit 1
+fi
+
+exit 0
